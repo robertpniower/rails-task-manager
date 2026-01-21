@@ -1,0 +1,42 @@
+
+<div class="container">
+  <div class="row justify-content-center">
+    <div class="col-lg-6 col-md-8">
+
+      <h1 class="text-center my-4">Task List</h1>
+
+      <ul class="list-unstyled">
+  <% @tasks.each do |task| %>
+    <li class="card mb-3 shadow-sm">
+      <%= link_to task_path(task.id), class: "text-decoration-none text-dark" do %>
+
+        <div class="card-body">
+          <div class="d-flex justify-content-between align-items-center">
+
+            <h5 class="card-title mb-0 me-auto">
+              <%= task.title %>
+            </h5>
+
+            <% if task.completed? %>
+              <span
+                class="badge bg-success text-dark"
+                style="--bs-success-bg: #84ed9bff;"
+              >Done</span>
+            <% else %>
+              <span
+              class="badge text-dark bg-warning-subtle"
+              style="--bs-warning-bg-subtle: #f8ec96ff;"
+              >Pending</span>
+            <% end %>
+
+          </div>
+          <p class="card-text text-muted mt-2"><%= task.details %></p>
+        </div>
+
+      <% end %>
+    </li>
+  <% end %>
+</ul>
+    </div>
+  </div>
+</div>

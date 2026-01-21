@@ -1,0 +1,57 @@
+
+
+
+<div class="container">
+  <div class="row text-center mb-2">
+    <h1>
+      My task
+    </h1>
+  </div>
+  <div class="card m-auto shadow-sm" style="width: 48rem;">
+
+    <div class="card-body">
+
+      <div class="row text-center mb-2">
+        <h2 class="card-title">
+          <%= @task.title %>
+        </h2>
+      </div>
+      <div class="row text-center mb-2">
+        <div class="card-text mt-2 mb-4">
+
+          <h3 class="text-muted">
+            <%= @task.details %>
+          </h3>
+        </div>
+        <div class="d-flex justify-content-around mb-5" >
+          <%= link_to 'Add Task', new_path,
+            class: "btn btn-primary text-dark",
+            style: "--bs-btn-bg: #84ed9bff;
+                    --bs-btn-border-color: #84ed9bff;
+                    --bs-btn-hover-bg: #64c577ff;
+                    --bs-btn-hover-border-color: #64c577ff;"
+          %>
+          <%= link_to 'Update', tasks_path,
+            class: "btn btn-primary text-dark",
+            style: "--bs-btn-bg: #f8fe4aff;
+                    --bs-btn-border-color: #f8fe4aff;
+                    --bs-btn-hover-bg: #cdd31cc3;
+                    --bs-btn-hover-border-color: #64c577ff;"
+            %>
+          <%= link_to 'Delete',  task_path(@task),
+          data: {turbo_method: :delete, turbo_confirm: "Are you sure?"},
+          class: "btn btn-primary text-dark",
+            style: "--bs-btn-bg: #fd3d40ff;
+                    --bs-btn-border-color: #fd3d40ff;
+                    --bs-btn-hover-bg: #ba2d2fa8;
+                    --bs-btn-hover-border-color: #ba2d2fff;"
+          %>
+        </div>
+        <div>
+
+          <%= link_to 'Show tasks', tasks_path, class: "btn btn-primary" %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
